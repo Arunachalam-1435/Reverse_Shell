@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import socket
 s = socket.socket()
 port = 1111
@@ -11,7 +12,9 @@ try:
 				print("Connection Closed!")
 				break
 			else:
-				print(out)
+				print("Received>>", out)
+				usr = input("Message>>")
+				s.send(usr.encode())
 		except:
 			print("Connection Closed!")
 			break
