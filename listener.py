@@ -14,14 +14,14 @@ try:
 		print("connect from",addr[0],"address")
 		while True:
 			try:
-				usr = input("Message>>")
+				usr = input("Command>>")
 				conn.send(usr.encode())
 				out = conn.recv(4096).decode()
 				if out == "":
 					conn.close()
 					sys.exit(1)
 				else:
-					print("Received>>", out)
+					print(out)
 			except:
 				conn.close()
 				print("Connection closed!")
